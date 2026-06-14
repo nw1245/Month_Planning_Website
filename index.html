@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunny Planner - Retro Month Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Decorative retro sun in the sky -->
+  <div class="retro-sun" aria-hidden="true">
+    <div class="sun-core"></div>
+    <div class="sun-rays"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-icon">&#9728;</span>
+        <h1>Sunny Planner</h1>
+        <p class="tagline">Plan your month, shine every day</p>
+      </div>
+      <div class="header-actions">
+        <button id="share-btn" class="btn btn-share" title="Share your plans">
+          <span class="btn-icon">&#128279;</span> Share
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="planner-main">
+    <div class="month-nav">
+      <button id="prev-months" class="btn btn-nav" title="Previous months">&#8592;</button>
+      <span id="month-range-label" class="month-range-label"></span>
+      <button id="next-months" class="btn btn-nav" title="Next months">&#8594;</button>
+    </div>
+
+    <div class="calendars-container">
+      <section class="calendar-section" id="calendar-1">
+        <h2 class="month-title" id="month-title-1"></h2>
+        <div class="calendar-grid">
+          <div class="day-header">Sun</div>
+          <div class="day-header">Mon</div>
+          <div class="day-header">Tue</div>
+          <div class="day-header">Wed</div>
+          <div class="day-header">Thu</div>
+          <div class="day-header">Fri</div>
+          <div class="day-header">Sat</div>
+        </div>
+        <div class="calendar-days" id="calendar-days-1"></div>
+      </section>
+
+      <section class="calendar-section" id="calendar-2">
+        <h2 class="month-title" id="month-title-2"></h2>
+        <div class="calendar-grid">
+          <div class="day-header">Sun</div>
+          <div class="day-header">Mon</div>
+          <div class="day-header">Tue</div>
+          <div class="day-header">Wed</div>
+          <div class="day-header">Thu</div>
+          <div class="day-header">Fri</div>
+          <div class="day-header">Sat</div>
+        </div>
+        <div class="calendar-days" id="calendar-days-2"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Plan Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" role="dialog" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <button class="modal-close" id="modal-close" title="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <ul class="plan-list" id="plan-list"></ul>
+        <div class="add-plan">
+          <input type="text" id="plan-input" class="plan-input" placeholder="Add a plan..." maxlength="100" />
+          <button id="add-plan-btn" class="btn btn-add" title="Add plan">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sun Assistant -->
+  <div class="sun-assistant" id="sun-assistant">
+    <div class="assistant-bubble" id="assistant-bubble">
+      <p id="assistant-message">Hey there! Click any day to start planning your month!</p>
+    </div>
+    <div class="assistant-sun">
+      <div class="assistant-face">
+        <div class="assistant-eyes">
+          <span class="assistant-eye"></span>
+          <span class="assistant-eye"></span>
+        </div>
+        <div class="assistant-mouth"></div>
+      </div>
+      <div class="assistant-rays"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
